@@ -32,7 +32,7 @@ Last updated 30 December 2026.
 
 ## Last full check, 30 December 2026
 
-- **Unit and database tests:** 185 passed.
+- **Unit and database tests:** 187 passed.
 - **Browser tests:** 113 passed in one run on the production build, plus 11 sign-ins. 62 of them open every page and state in both themes at laptop, tablet and phone width. They look for errors, sideways scrolling and accessibility faults (WCAG 2.2 AA rules).
 - **Type checks, lint and production build:** clean.
 

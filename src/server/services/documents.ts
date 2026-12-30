@@ -12,7 +12,7 @@ import { supabaseAdmin } from "../storage";
 import { randomToken, sha256 } from "../crypto";
 import { asUser, db } from "../db";
 import { isConfigured } from "../env";
-import { AppError, badRequest, notFound } from "../errors";
+import { AppError, badRequest, notFound, ProviderError } from "../errors";
 import { audit, notify, withCredit } from "../ops";
 import { enqueue } from "../queue";
 import { sql } from "../sql";
@@ -141,7 +141,7 @@ export async function extractDocument(documentId: string, lastAttempt: boolean) 
   if (!d) return;
   const finish = async (added: number, found: number, note: string | null) => {
     await db.all(sql`update documents set extraction_status = 'done', extraction_error = ${note} where id = ${documentId}`);
-    await notify(d.user_id, { kind: "document", title: added ? `${added} new claim${added === 1 ? "" : "s"} to review` : "Nothing new found", body: added ? `We read ${d.filename}. Confirm what's right before it can be used.` : found ? `We read ${d.filename} and found ${found} item${found === 1 ? "" : "s"} you already have.` : `We read ${d.filename} and didn't find any work, study or skills it clearly states.`, href: "/proof", dedupeKey: `extract:${documentId}` });
+    await notify(d.user_id, { kind: "document", title: added ? `${added} new claim${added === 1 ? "" : "s"} to review` : "Nothing new found", body: note ? `${d.filename}: ${note}` : added ? `We read ${d.filename}. Confirm what's right before it can be used.` : found ? `We read ${d.filename} and found ${found} item${found === 1 ? "" : "s"} you already have.` : `We read ${d.filename} and didn't find any work, study or skills it clearly states.`, href: "/proof", dedupeKey: `extract:${documentId}` });
   };
   try {
     const bytes = await fetchStored(d.storage_path);
@@ -170,7 +170,12 @@ export async function extractDocument(documentId: string, lastAttempt: boolean) 
         system: "You read resumes and list what they say as separate, checkable claims. You copy; you don't improve or infer.",
         untrusted: { Resume: text.slice(0, 40_000) },
         instruction: "List every job, internship, degree, project, certification, achievement and skill stated in the resume. Copy wording and figures exactly. Leave a field null when the resume doesn't give it. For each, include a quote copied exactly from the resume.",
-      }));
+      })).catch((e) => {
+        // Without Claude the skills can still be picked out. Uploading the same file again wouldn't help.
+        if (!(e instanceof ProviderError) || (e.retryable && !lastAttempt)) throw e;
+        note = "Claude isn't available right now, so we only picked out skills. Add your jobs, education and projects yourself, or upload this again later.";
+        return { claims: [] };
+      });
       for (const c of r.claims) {
         // If the quote isn't in the file, the claim didn't come from it.
         if (!quoteAppears(c.quote, text)) continue;

@@ -20,7 +20,7 @@ export function DocList({ docs }: { docs: Doc[] }) {
           <Pick item={item(d)} className="mt-0.5" />
           <div className="min-w-0 flex-1"><p className="break-words">{d.filename}</p><p className="small text-soft">{KIND[d.kind] ?? "File"}, {bytes(d.size_bytes)}, added <When at={d.created_at} /></p>
             {(d.extraction_status === "queued" || d.extraction_status === "running") && <p className="small mt-1 flex items-center gap-2"><Working size={15} />{d.extraction_status === "queued" ? "Waiting to be read" : "Reading it"}</p>}
-            {d.extraction_status === "failed" && <p className="small mt-1 text-alarm">{d.extraction_error ?? "We couldn’t read this file."}</p>}</div>
+            {d.extraction_status === "failed" && <p className="small mt-1 text-alarm">{d.extraction_error ?? "We couldn’t read this file."}</p>}{d.extraction_status === "done" && d.extraction_error && <p className="small mt-1 text-soft">{d.extraction_error}</p>}</div>
           <a href={`/api/documents/${d.id}`} aria-label={`Download ${d.filename}`} className="rounded-full p-2 text-soft hover:bg-wash"><Download size={17} /></a>
         </li>
       ))}</ul>
