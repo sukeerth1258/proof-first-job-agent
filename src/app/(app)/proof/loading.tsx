@@ -1,0 +1,3 @@
+import { Bone, HeadBones, Loading, PaneBones } from "@/components/skeleton";
+
+export default function L() { return <Loading what="your proof vault"><HeadBones actions={0} /><div className="grid items-start gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)]"><div className="grid gap-12">{[3, 2, 1].map((n) => <div key={n} className="grid gap-4"><Bone className="h-7 w-40" />{Array.from({ length: n }, (_, i) => <div key={i} className="grid gap-2.5 border-t pt-5"><Bone className="h-6 w-1/2" /><Bone className="h-4 w-1/3" /><Bone className="h-4 w-4/5" /></div>)}</div>)}</div><PaneBones lines={9} className="max-lg:order-first lg:-mt-20" /></div></Loading>; }

@@ -1,0 +1,3 @@
+import { Bone, Loading, PaneBones, PaperBones } from "@/components/skeleton";
+
+export default function L() { return <Loading what="the resume"><div className="grid items-start gap-x-12 gap-y-10 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,24rem)]"><div className="grid gap-7"><div className="grid gap-4"><Bone className="h-5 w-24" /><Bone className="h-10 w-3/5" /><Bone className="h-4 w-2/5" /><div className="flex gap-2.5">{[0, 1, 2].map((i) => <Bone key={i} className="h-[5.6rem] w-44" />)}</div></div><PaperBones className="min-h-[56rem] !p-14" /></div><div className="grid gap-7"><PaneBones lines={3} /><PaneBones lines={6} /></div></div></Loading>; }

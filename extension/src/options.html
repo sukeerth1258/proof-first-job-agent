@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Proof First helper</title>
+  <link rel="stylesheet" href="options.css" />
+  <main>
+    <h1>Proof First helper</h1>
+    <p id="state" role="status">Checking the connection.</p>
+    <form id="connect" hidden>
+      <label for="token">Connection code</label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" required />
+      <p class="hint">Make one in Proof First under Settings, then paste it here.</p>
+      <button>Connect</button>
+    </form>
+    <section id="list" hidden>
+      <h2>Approved and waiting to be sent</h2>
+      <ul id="waiting"></ul>
+    </section>
+    <p><a id="app" target="_blank" rel="noreferrer">Open Proof First</a> <button id="off" class="quiet" hidden>Disconnect</button></p>
+  </main>
+  <script type="module" src="options.js"></script>
+</html>

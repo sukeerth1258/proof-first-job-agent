@@ -1,0 +1,12 @@
+:root { color-scheme: light dark; --bg: light-dark(#f4ebdd, #1f0c14); --fg: light-dark(#3a0d1d, #f4ebdd); --soft: light-dark(#6f3f4d, #d3b3b9); --line: light-dark(#4a102540, #c99aa559); --act: light-dark(#651b32, #f4ebdd); --on: light-dark(#fff8ef, #4a1025); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 "Hanken Grotesk", "Segoe UI", system-ui, sans-serif; min-width: 340px; }
+main { max-width: 480px; padding: 26px 24px; display: grid; gap: 18px; }
+h1 { font: 400 28px/1.15 Marcellus, Georgia, serif; margin: 0; }
+h2 { font: 400 19px/1.25 Marcellus, Georgia, serif; margin: 0 0 8px; }
+p { margin: 0; } .hint { color: var(--soft); font-size: 14px; }
+form { display: grid; gap: 8px; } form[hidden], section[hidden], button[hidden] { display: none; }
+input { font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: inherit; }
+button { font: inherit; font-weight: 600; padding: 12px 20px; border: 0; border-radius: 999px; background: var(--act); color: var(--on); cursor: pointer; justify-self: start; }
+button.quiet { background: none; color: var(--soft); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; padding: 4px 8px; }
+ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; } a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid #b89a68; outline-offset: 2px; }

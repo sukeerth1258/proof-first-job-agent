@@ -1,0 +1,9 @@
+# Vercel's tool doesn't follow .gitignore. Nothing is sent except what's listed here.
+/*
+!/src
+!/public
+!/package.json
+!/package-lock.json
+!/next.config.ts
+!/tsconfig.json
+!/vercel.json

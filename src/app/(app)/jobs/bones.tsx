@@ -1,0 +1,4 @@
+import { Bone, RowBones } from "@/components/skeleton";
+
+export const ListBones = () => <div aria-busy="true"><p className="sr-only" role="status">Looking for jobs</p><div className="mb-3 flex justify-between px-1"><Bone className="h-6 w-40" /><Bone className="h-9 w-52 rounded-full" /></div><RowBones rows={7} chips={1} /></div>;
+export const JobBones = () => <div aria-busy="true" className="grid gap-6"><p className="sr-only" role="status">Loading the job</p><div className="grid gap-4"><Bone className="h-6 w-28 rounded-full" /><Bone className="h-10 w-4/5" /><Bone className="h-5 w-3/5" /><div className="flex gap-2.5"><Bone className="h-11 w-52 rounded-full" /><Bone className="h-11 w-24 rounded-full" /></div></div>{[5, 4, 7].map((n) => <div key={n} className="grid gap-3"><Bone className="h-7 w-2/5" />{Array.from({ length: n }, (_, i) => <Bone key={i} className="h-4 w-full" />)}</div>)}</div>;

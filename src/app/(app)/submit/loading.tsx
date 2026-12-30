@@ -1,0 +1,3 @@
+import { Bone, HeadBones, Loading } from "@/components/skeleton";
+
+export default function L() { return <Loading what="what’s ready to send"><HeadBones actions={0} /><div className="grid items-start gap-x-12 gap-y-9 xl:grid-cols-[17rem_minmax(0,1fr)]"><div className="grid gap-5 max-xl:hidden">{[0, 1].map((i) => <div key={i} className="grid gap-2 border-t pt-4"><Bone className="h-5 w-4/5" /><Bone className="h-4 w-1/2" /></div>)}</div><div className="grid gap-4"><Bone className="h-6 w-28" /><Bone className="h-10 w-3/5" /><Bone className="mb-5 h-6 w-1/4" />{[0, 1].map((i) => <div key={i} className="glass fold grid gap-3 p-6"><Bone className="h-6 w-2/5" /><Bone className="h-4 w-4/5" /><Bone className="h-11 w-44 !rounded-full" /></div>)}</div></div></Loading>; }
